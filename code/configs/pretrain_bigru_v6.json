@@ -1,0 +1,56 @@
+{
+  "data": {
+    "sources": [
+      {
+        "dir": "data/nov/01_pretrain_normal",
+        "glob": "2026*.csv",
+        "tag": "normal"
+      },
+      {
+        "file": "data/nov/03_annotate_20261105/20261105_103008.csv",
+        "tag": "annot1105",
+        "exclude_labeled": "data/annot/20261105_103008"
+      }
+    ],
+    "val_ratio": 0.05,
+    "val_mode": "tail",
+    "val_exclude_sessions": [
+      "20261115_102316"
+    ],
+    "seed": 42,
+    "stride_ms": 1000,
+    "min_valid": 30,
+    "gravity_win": 61,
+    "out_dir": "artifacts/corpus_v6",
+    "max_gap_slots": 10,
+    "exclude_sessions": [
+      "20261110_093518"
+    ]
+  },
+  "device": "cuda",
+  "require_cuda": true,
+  "seed": 42,
+  "model": {
+    "blocks": 2,
+    "dropout": 0.1,
+    "encoder": "bigru",
+    "in_ch": 9,
+    "kernel": 3,
+    "width": 64
+  },
+  "pretrain": {
+    "amp": false,
+    "aux_gravity": 0.2,
+    "aux_hf": 0.2,
+    "batch_size": 256,
+    "early_stop": false,
+    "epochs": 80,
+    "grad_clip": 1.0,
+    "lr": 0.001,
+    "mask_ratio": 0.4,
+    "num_workers": 0,
+    "val_batches": 32,
+    "weight_decay": 0.01
+  },
+  "out_dir": "artifacts/pretrain/bigru_v6"
+}

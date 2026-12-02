@@ -1,0 +1,49 @@
+{
+  "annot_dir": "data/annot/20261105_103008",
+  "index_csv": "data/annot/20261105_103008/windows_index.csv",
+  "labels_dir": "data/annot/20261105_103008/labels_txt",
+  "raw_csv": "data/nov/03_annotate_20261105/20261105_103008.csv",
+  "split_json": "code/configs/downstream_split_v1.json",
+  "out_dir": "artifacts/downstream_v1",
+  "data_dir": "artifacts/downstream_v1",
+  "train_dir": "artifacts/downstream_runs",
+  "stats_path": "artifacts/corpus_v4/stats.json",
+  "min_valid": 30,
+  "quality_keep": ["ok", "pad"],
+  "seed": 42,
+  "device": "cuda",
+  "require_cuda": true,
+  "modes": {
+    "baseline6": {
+      "encoder": "tcn",
+      "encoder_ckpt": "artifacts/pretrain/tcn_v4/encoder.pt",
+      "in_ch": 10,
+      "width": 64,
+      "blocks": 5,
+      "kernel": 3,
+      "dropout": 0.1,
+      "freeze_encoder": false
+    },
+    "split_lr": {
+      "encoder": "tcn",
+      "encoder_ckpt": "artifacts/pretrain/tcn_v4/encoder.pt",
+      "in_ch": 10,
+      "width": 64,
+      "blocks": 5,
+      "kernel": 3,
+      "dropout": 0.1,
+      "freeze_encoder": false
+    }
+  },
+  "downstream": {
+    "mode": "baseline6",
+    "epochs": 30,
+    "batch_size": 32,
+    "lr": 0.0005,
+    "weight_decay": 0.01,
+    "amp": false,
+    "grad_clip": 1.0,
+    "num_workers": 0,
+    "val_batches": 32
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "data": {
+    "exclude_annot_glob": "data/annot/20261117_*",
+    "gravity_win": 61,
+    "min_valid": 30,
+    "out_dir": "artifacts/corpus_v4",
+    "sessions_dir": "data/nov/01_pretrain_normal",
+    "sessions_glob": "2026*.csv",
+    "stride_ms": 1000,
+    "val_sessions": [
+      "20261115_102316"
+    ]
+  },
+  "device": "cuda",
+  "model": {
+    "blocks": 5,
+    "dropout": 0.1,
+    "encoder": "cnn",
+    "in_ch": 10,
+    "kernel": 3,
+    "width": 64
+  },
+  "out_dir": "artifacts/pretrain/cnn_v4",
+  "pretrain": {
+    "amp": false,
+    "aux_gravity": 0.2,
+    "aux_hf": 0.2,
+    "batch_size": 256,
+    "epochs": 80,
+    "grad_clip": 1.0,
+    "lr": 0.001,
+    "mask_blocks": 1,
+    "mask_ratio": 0.4,
+    "num_workers": 0,
+    "val_batches": 32,
+    "weight_decay": 0.01
+  },
+  "require_cuda": true,
+  "seed": 42
+}

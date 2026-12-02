@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 本机运行态（首次启动自动生成）
+tools/滑窗标注/_settings.json
+
+# 大数据：会话表、视频、逐窗切片、标注工程（体量 GB 级，不入库）
+*.csv
+*.tsv
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.m4v
+data/annot/
+data/nov/
+data/video/
+
+# 模型权重与训练产物（数百 MB，不入库；见 dist/README.md）
+*.pt
+*.pth
+*.joblib
+*.pkl
+*.npy
+*.npz
+posttrain/runs/
+artifacts/downstream_runs/
+dist/*/weights/
+*.zip
+
+# 但保留占位目录
+!**/.gitkeep

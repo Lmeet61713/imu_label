@@ -1,0 +1,76 @@
+{
+  "_comment": "night_pose_1128 mask 对照 75%：TCN 预训练。开启数据增强与重力/高频辅助头，mask_block=6（2 块，全覆盖）。",
+  "data": {
+    "sources": [
+      {
+        "dir": "data/nov/01_pretrain_normal",
+        "glob": "2026*.csv",
+        "tag": "normal"
+      },
+      {
+        "file": "data/nov/03_annotate_20261105/20261105_103008.csv",
+        "tag": "annot1105"
+      },
+      {
+        "file": "data/nov/04_annotate_20261121/20261121_095543.csv",
+        "tag": "annot1121"
+      }
+    ],
+    "val_ratio": 0.05,
+    "val_mode": "tail",
+    "val_exclude_sessions": [
+      "20261115_102316"
+    ],
+    "seed": 42,
+    "stride_ms": 1000,
+    "min_valid": 30,
+    "gravity_win": 61,
+    "out_dir": "artifacts/corpus_v6_night1128",
+    "max_gap_slots": 10,
+    "exclude_sessions": [
+      "20261110_093518"
+    ]
+  },
+  "model": {
+    "encoder": "tcn",
+    "in_ch": 9,
+    "width": 64,
+    "blocks": 5,
+    "kernel": 3,
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "dropout": 0.1
+  },
+  "pretrain": {
+    "mask_ratio": 0.75,
+    "mask_block": 6,
+    "_mask_block_note": "连续遮挡块的 patch 长度；null 表示旧行为（单连续块，长度=round(N_PATCHES*ratio)）。0.75 时 2 块共 12 patch。",
+    "mask_mode": "random",
+    "aux_gravity": 0.1,
+    "aux_hf": 0.05,
+    "augment": {
+      "enable": true,
+      "p": 0.5,
+      "shift": 20,
+      "max_scale": 0.1,
+      "snr_db": 20.0,
+      "drop_p": 0.1
+    },
+    "lr": 0.0003,
+    "min_lr": 0.00001,
+    "batch_size": 256,
+    "epochs": 80,
+    "warmup_epochs": 5,
+    "weight_decay": 0.05,
+    "num_workers": 0
+  },
+  "out_dir": "artifacts/pretrain/night_pose_1128_mask75_TCN",
+  "device": "cuda",
+  "require_cuda": true,
+  "seed": 42
+}

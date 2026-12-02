@@ -1,0 +1,15 @@
+# GUI 与数据处理
+PySide6>=6.5
+numpy>=1.24
+pandas>=2.0
+opencv-python>=4.8
+scipy>=1.10
+
+# 推理（④ 页 DL 权重）；GPU 环境请按本机 CUDA 版本安装对应 torch wheel
+torch>=2.0
+
+# ④ 页 ML 部署权重（random_forest.joblib / predict_proba）
+scikit-learn>=1.3
+joblib>=1.3
+
+# 外部二进制：ffmpeg（② 页小视频切片，需支持 h264_nvenc 才能用 CUDA 加速）

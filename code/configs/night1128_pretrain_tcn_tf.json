@@ -1,0 +1,66 @@
+{
+  "_comment": "night_pose_1128 实验2 预训练：TCN+Transformer 框架。数据同实验1。",
+  "data": {
+    "sources": [
+      {
+        "dir": "data/nov/01_pretrain_normal",
+        "glob": "2026*.csv",
+        "tag": "normal"
+      },
+      {
+        "file": "data/nov/03_annotate_20261105/20261105_103008.csv",
+        "tag": "annot1105"
+      },
+      {
+        "file": "data/nov/04_annotate_20261121/20261121_095543.csv",
+        "tag": "annot1121"
+      }
+    ],
+    "val_ratio": 0.05,
+    "val_mode": "tail",
+    "val_exclude_sessions": [
+      "20261115_102316"
+    ],
+    "seed": 42,
+    "stride_ms": 1000,
+    "min_valid": 30,
+    "gravity_win": 61,
+    "out_dir": "artifacts/corpus_v6_night1128",
+    "max_gap_slots": 10,
+    "exclude_sessions": [
+      "20261110_093518"
+    ]
+  },
+  "model": {
+    "encoder": "tcn_tf",
+    "in_ch": 9,
+    "width": 64,
+    "blocks": 3,
+    "kernel": 3,
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "dropout": 0.1,
+    "nhead": 4,
+    "tf_layers": 2,
+    "ff_mult": 2
+  },
+  "pretrain": {
+    "mask_ratio": 0.5,
+    "mask_block": 6,
+    "mask_mode": "random",
+    "lr": 0.0003,
+    "min_lr": 0.00001,
+    "batch_size": 128,
+    "epochs": 80,
+    "warmup_epochs": 10,
+    "weight_decay": 0.05,
+    "num_workers": 0
+  },
+  "out_dir": "artifacts/pretrain/night_pose_1128_2_TCN-TF",
+  "device": "cuda",
+  "require_cuda": true,
+  "seed": 42
+}

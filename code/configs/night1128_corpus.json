@@ -1,0 +1,34 @@
+{
+  "_comment": "night_pose_1128 预训练语料：全量11月正常+标注数据（标注窗也进预训练，不读标签）；排除11/10戴反与异常设备（异常设备源CSV本就不含）",
+  "data": {
+    "sources": [
+      {
+        "dir": "data/nov/01_pretrain_normal",
+        "glob": "2026*.csv",
+        "tag": "normal"
+      },
+      {
+        "file": "data/nov/03_annotate_20261105/20261105_103008.csv",
+        "tag": "annot1105"
+      },
+      {
+        "file": "data/nov/04_annotate_20261121/20261121_095543.csv",
+        "tag": "annot1121"
+      }
+    ],
+    "val_ratio": 0.05,
+    "val_mode": "tail",
+    "val_exclude_sessions": [
+      "20261115_102316"
+    ],
+    "seed": 42,
+    "stride_ms": 1000,
+    "min_valid": 30,
+    "gravity_win": 61,
+    "out_dir": "artifacts/corpus_v6_night1128",
+    "max_gap_slots": 10,
+    "exclude_sessions": [
+      "20261110_093518"
+    ]
+  }
+}
